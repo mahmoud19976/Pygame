@@ -27,15 +27,31 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Run Game"
+args = "Documentation Project"
 
 [[workflows.workflow]]
-name = "Run Game"
+name = "Documentation Project"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python main.py"
+args = """
+echo \"TACTICAL STRIKE - Game Design Documentation Project
+
+This is a documentation-only repository containing complete game design specs for a Unity FPS game.
+
+Documentation Files:
+- GAME_DESIGN.md - Main design document
+- DEVELOPMENT_CURRICULUM.md - 18-month implementation roadmap
+- OPERATORS.md, WEAPONS.md, MAPS.md - Game systems
+- BALANCE_PARAMETERS.md - Tuning data
+
+Next Steps:
+1. Review all .md files in this repository
+2. Follow DEVELOPMENT_CURRICULUM.md to start Unity implementation
+3. Reference UNITY_IMPLEMENTATION.md for code structure
+
+Note: This repository contains NO Unity project - only design documentation.\" && sleep infinity"""
 
 [workflows.workflow.metadata]
 outputType = "console"

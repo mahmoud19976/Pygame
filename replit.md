@@ -22,12 +22,13 @@ This project contains the complete game design documentation for **TACTICAL STRI
 - `WEAPONS.md` - 15 weapons across 4 categories for MVP (40+ total designed)
 - `MAPS.md` - 4 multiplayer map concepts for MVP
 - `PROGRESSION.md` - Player progression and unlock systems
-- `BALANCE_PARAMETERS.md` - **NEW** Concrete balance tuning data and metrics
+- `BALANCE_PARAMETERS.md` - Concrete balance tuning data and metrics
 - `MULTIPLAYER_ARCHITECTURE.md` - Networking and server architecture
 - `UNITY_IMPLEMENTATION.md` - Unity-specific implementation guidelines and code examples
+- `DEVELOPMENT_CURRICULUM.md` - **NEW** 14-month learning roadmap and implementation guide
 
-### Current Python Files
-- `main.py` - Basic pygame demo (to be removed/replaced with Unity project)
+### Current Files
+- `main.py` - Basic pygame demo (placeholder, not part of Unity project)
 
 ## Design Inspiration
 The game draws inspiration from:
@@ -63,12 +64,20 @@ The game draws inspiration from:
 - Additional operators, weapons, and maps via seasonal updates
 
 ## Recent Changes
+- **Nov 19, 2025 (Update 3):** 
+  - Created comprehensive DEVELOPMENT_CURRICULUM.md
+  - **18-20 month** realistic learning roadmap (Unity fundamentals → MVP launch)
+  - Phased approach with vertical slice strategy for game modes
+  - Extended multiplayer phase (5 months) for networking complexity
+  - Detailed implementation order and weekly schedule
+  - Curated learning resources and tutorials
+  - All documentation now complete and ready for development
+
 - **Nov 19, 2025 (Update 2):** 
   - Re-scoped to realistic MVP (focus on 6v6 multiplayer first)
   - Renamed "WARZONE" to "TACTICAL ARENA" (avoid trademark conflict)
   - Fixed operator balance issues (reduced overpowered abilities)
   - Added BALANCE_PARAMETERS.md with concrete tuning numbers
-  - Defined 14-month development timeline for MVP
   - Battle Royale and Survival modes moved to post-launch (v2.0, v3.0)
   
 - **Nov 19, 2025 (Initial):** Complete game design documentation created

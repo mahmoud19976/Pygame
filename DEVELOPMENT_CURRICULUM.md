@@ -3,10 +3,12 @@
 ## Overview
 This curriculum provides a structured learning and implementation roadmap for building **TACTICAL STRIKE** in Unity. The plan assumes a solo developer or small team with intermediate programming knowledge and takes you from Unity fundamentals through to a complete multiplayer FPS MVP.
 
-**Total Timeline:** 14 months (aligned with MVP roadmap in GAME_DESIGN.md)  
+**Total Timeline:** 18-20 months (realistic for solo/small team)  
 **Target Engine:** Unity 2022.3 LTS with Universal Render Pipeline (URP)  
 **Target Platform:** PC (Windows/Mac/Linux)  
-**Daily Commitment:** 3-4 hours/day (adjustable based on experience)
+**Daily Commitment:** 3-4 hours/day (20 hours/week)
+
+**Important Note:** This is an **ambitious but achievable** roadmap. Multiplayer game development is complex—expect to spend extra time on networking, debugging, and iteration. Build one feature at a time and don't rush. Quality > speed.
 
 ---
 
@@ -258,12 +260,18 @@ Implement operators in order:
 ---
 
 ## Phase 3: Multiplayer Foundation
-**Duration:** Months 6-8  
+**Duration:** Months 6-10 (5 months - extended for networking complexity)  
 **Goal:** Convert single-player prototype to server-authoritative multiplayer
 
-### Month 6: Networking Setup
+**Why 5 months?** Networking is the most complex part of multiplayer FPS development. You'll need time for:
+- Learning Netcode for GameObjects from scratch
+- Converting all systems to network-compatible
+- Testing and debugging lag/synchronization issues
+- Building server infrastructure (lobbies, relay, matchmaking basics)
 
-#### Week 21-22: Choose & Integrate Networking Solution
+### Month 6-7: Networking Setup & Learning
+
+#### Week 21-24: Choose & Integrate Networking Solution
 **Learning Objectives:**
 - Understand client-server vs P2P architecture
 - Learn Netcode for GameObjects (Unity's official solution)
@@ -287,7 +295,7 @@ Implement operators in order:
 - Unity Docs: Netcode for GameObjects documentation
 - GitHub: Unity Netcode samples
 
-#### Week 23-24: Player Spawning & Network Identity
+#### Week 25-28: Player Spawning & Network Identity
 **Learning Objectives:**
 - Convert player prefab to NetworkObject
 - Implement proper player spawning
@@ -302,9 +310,9 @@ Implement operators in order:
 - Add player name tags above characters
 - Test with 4-6 clients simultaneously
 
-### Month 7: Networked Combat
+### Month 8: Networked Combat
 
-#### Week 25-26: Networked Shooting
+#### Week 29-30: Networked Shooting
 **Learning Objectives:**
 - Implement server-authoritative shooting
 - Handle client-side prediction for responsiveness
@@ -322,7 +330,7 @@ Implement operators in order:
 
 **Critical:** Reference MULTIPLAYER_ARCHITECTURE.md for server authority rules
 
-#### Week 27-28: Networked Health & Death
+#### Week 31-32: Networked Health & Death
 **Learning Objectives:**
 - Sync health across all clients
 - Implement server-authoritative damage
@@ -337,9 +345,9 @@ Implement operators in order:
 - Create kill feed UI (who killed whom)
 - Build scoreboard with K/D/A stats
 
-### Month 8: Networked Abilities
+### Month 9-10: Networked Abilities & Polish
 
-#### Week 29-30: Operator Abilities Over Network
+#### Week 33-36: Operator Abilities Over Network
 **Learning Objectives:**
 - Sync operator selection across clients
 - Implement networked ability activation
@@ -356,7 +364,7 @@ Implement operators in order:
 - Test abilities with multiple clients
 - Validate no cheating possible (client can't fake cooldowns)
 
-#### Week 31-32: Multiplayer Polish
+#### Week 37-40: Multiplayer Polish & Testing
 **Learning Objectives:**
 - Optimize bandwidth usage
 - Implement interpolation for smooth movement
@@ -375,13 +383,27 @@ Implement operators in order:
 
 ---
 
-## Phase 4: Game Modes & Maps
-**Duration:** Months 9-11  
-**Goal:** Implement all 5 multiplayer game modes and 4 maps
+## Phase 4: Game Modes & Maps (Vertical Slice Approach)
+**Duration:** Months 11-15 (5 months - content creation takes time)  
+**Goal:** Implement game modes and maps incrementally using vertical slices
 
-### Month 9: Core Game Modes
+**Vertical Slice Strategy:** Build one complete mode + one map before expanding. This ensures quality and allows early playtesting.
 
-#### Week 33-34: Team Deathmatch & Domination
+**Milestone Order:**
+1. **Vertical Slice 1 (Months 11-12):** Team Deathmatch + Urban District map
+2. **Vertical Slice 2 (Month 13):** Domination + Facility Alpha map
+3. **Vertical Slice 3 (Month 14):** Hardpoint + Desert Outpost map
+4. **Vertical Slice 4 (Month 15):** Search & Destroy + Control mode + Arctic Base map
+
+This approach allows you to:
+- Playtest early with one complete mode
+- Iterate based on feedback
+- Avoid building 5 broken modes simultaneously
+- Ship incrementally if needed
+
+### Month 11-12: Vertical Slice 1 (TDM + Urban District)
+
+#### Week 41-44: Team Deathmatch Mode
 **Learning Objectives:**
 - Build game mode manager system
 - Implement round-based gameplay
@@ -389,141 +411,167 @@ Implement operators in order:
 - Build match flow (pregame, active, postgame)
 
 **Practical Tasks:**
-
-**Team Deathmatch:**
-- 6v6, first to 75 kills wins
+- Implement Team Deathmatch (6v6, first to 75 kills)
 - 10-minute time limit
-- Implement team score tracking
-- Add kill streak announcements
+- Team score tracking and UI
+- Kill streak announcements
+- Round transitions (pregame countdown, end-of-match screen)
+- MVP selection based on performance
 
-**Domination:**
-- 6v6, capture and hold 3 zones (A, B, C)
-- 200 points to win
-- Implement zone capture mechanics
-- Add capture progress UI
-- Zone capture: 10s alone, 5s with 2+ players
+**Reference:** MULTIPLAYER_MODES.md for exact TDM rules
 
-**Reference:** MULTIPLAYER_MODES.md for exact rules
-
-#### Week 35-36: Hardpoint & Search and Destroy
-**Learning Objectives:**
-- Implement rotating objective system
-- Create single-life round mechanics
-- Build bomb plant/defuse system
-- Handle round transitions
-
-**Practical Tasks:**
-
-**Hardpoint:**
-- 6v6, rotating capture zone every 60 seconds
-- 250 points to win
-- Create 5 hardpoint locations per map
-- Implement contested zone logic (no points while enemies present)
-
-**Search and Destroy:**
-- 6v6, best of 11 rounds (first to 6 wins)
-- Single-life elimination
-- Build bomb plant mechanic (7.5s)
-- Implement bomb defuse (7.5s)
-- Add buy phase for weapons (future enhancement)
-
-### Month 10: Advanced Game Mode & Map Creation
-
-#### Week 37-38: Control Mode
-**Learning Objectives:**
-- Implement multi-zone capture
-- Create round-based territory control
-- Build lockout/overtime mechanics
-
-**Practical Tasks:**
-- 6v6, best of 5 rounds
-- Capture 2 of 3 zones to win round
-- Zone capture: 8 seconds
-- Add overtime logic (triggered at 2-2 score)
-- Implement defender advantage on draws
-
-**Reference:** MULTIPLAYER_MODES.md - Control section
-
-#### Week 39-40: Map Design & Greyboxing
+#### Week 45-48: Urban District Map Creation
 **Learning Objectives:**
 - Learn level design principles (3-lane structure)
 - Use ProBuilder for greyboxing
 - Implement spawn logic and flow
-- Test map balance
+- Test map balance with TDM mode
 
 **Practical Tasks:**
-Greybox all 4 MVP maps from MAPS.md:
-
-1. **URBAN DISTRICT** (Medium, Mixed)
-   - Size: 120m x 100m
-   - 3-lane structure
-   - 12 spawn points per team
-   - Test all 5 game modes
-
-2. **FACILITY ALPHA** (Medium, CQC)
-   - Industrial interior/exterior
-   - Vertical gameplay (2-3 floors)
-   - Tight corridors + open courtyard
-
-3. **DESERT OUTPOST** (Large, Long-range)
-   - 140m x 120m
-   - Focus on sniper sightlines
-   - Cover variety
-
-4. **ARCTIC BASE** (Small, Fast-paced)
-   - 90m x 80m
-   - Designed for TDM and Hardpoint
-   - Quick rotation
+- Greybox **URBAN DISTRICT** map from MAPS.md:
+  - Size: 120m x 100m
+  - 3-lane structure with verticality
+  - 12 spawn points per team
+  - Sightline balance (close, medium, long range)
+- Art pass (modular assets, textures)
+- Lighting setup (URP baked lighting)
+- Props and environmental details
+- Audio (ambient sounds, footstep surfaces)
+- Playtest extensively with TDM mode
 
 **Resources:**
 - Unity ProBuilder (free asset)
 - YouTube: "Level Design for FPS Games"
-- Reference: MAPS.md for detailed layouts
+- Reference: MAPS.md - Urban District section
 
-### Month 11: Map Polish & Playtesting
+**Checkpoint:** You now have one fully playable mode (TDM) on one complete map!
 
-#### Week 41-42: Map Art & Atmosphere
+### Month 13: Vertical Slice 2 (Domination + Facility Alpha)
+
+#### Week 49-52: Domination Mode & Facility Alpha Map
 **Learning Objectives:**
-- Apply textures and materials
-- Implement URP lighting
-- Add environmental details
-- Optimize draw calls and performance
+- Implement multi-zone capture mechanics
+- Create zone capture UI and feedback
+- Build Facility Alpha map (CQC-focused)
 
 **Practical Tasks:**
-- Replace greybox with modular assets
-- Set up baked lighting (Unity Lightmapper)
-- Add props and details (crates, barrels, vehicles)
-- Implement post-processing (color grading, bloom)
-- Optimize for 60 FPS on target hardware
-- Add ambient audio (wind, machines, etc.)
 
-**Target Performance:** 60 FPS @ 1080p on mid-range PC
+**Domination Mode:**
+- Implement zone capture system (A, B, C)
+- 6v6, capture and hold zones
+- 200 points to win
+- Zone capture: 10s alone, 5s with 2+ players
+- Contested zone logic (no points when enemies present)
+- Zone capture UI and progress bars
+- Audio feedback (zone captured/lost)
 
-#### Week 43-44: Balance & Playtesting
+**Facility Alpha Map:**
+- Greybox and build **FACILITY ALPHA** from MAPS.md:
+  - Medium size, CQC-focused
+  - Industrial interior/exterior mix
+  - Vertical gameplay (2-3 floors)
+  - Tight corridors + open courtyard
+- Art pass with industrial assets
+- Test with both TDM and Domination modes
+
+**Reference:** MULTIPLAYER_MODES.md - Domination section
+
+**Checkpoint:** Two modes (TDM, Domination) on two maps!
+
+### Month 14: Vertical Slice 3 (Hardpoint + Desert Outpost)
+
+#### Week 53-56: Hardpoint Mode & Desert Outpost Map
 **Learning Objectives:**
-- Playtest all maps with all game modes
-- Identify spawn camping issues
-- Balance map control points
-- Gather feedback and iterate
+- Implement rotating objective system
+- Create hardpoint locations and rotation
+- Build long-range map (Desert Outpost)
 
 **Practical Tasks:**
-- Host internal playtests (recruit friends/community)
-- Record and analyze gameplay
-- Fix spawn traps and exploits
-- Adjust objective placements based on data
-- Document changes in version control
+
+**Hardpoint Mode:**
+- Implement rotating hardpoint system
+- 6v6, hardpoint rotates every 60 seconds
+- 250 points to win
+- Create 5 hardpoint locations per map
+- Contested zone logic (no points while enemies in zone)
+- UI showing next hardpoint location
+- Audio callouts for rotation
+
+**Desert Outpost Map:**
+- Greybox and build **DESERT OUTPOST** from MAPS.md:
+  - Large size: 140m x 120m
+  - Focus on long-range combat
+  - Sniper sightlines balanced with cover
+  - Open desert terrain with buildings/structures
+- Art pass with desert/military assets
+- Test with TDM, Domination, and Hardpoint
+
+**Reference:** MULTIPLAYER_MODES.md - Hardpoint section
+
+**Checkpoint:** Three modes on three maps!
+
+### Month 15: Vertical Slice 4 (S&D + Control + Arctic Base)
+
+#### Week 57-60: Search & Destroy Mode
+**Learning Objectives:**
+- Implement single-life round mechanics
+- Create bomb plant/defuse system
+- Handle elimination-based victory conditions
+
+**Practical Tasks:**
+
+**Search & Destroy Mode:**
+- Implement round-based gameplay (best of 11)
+- Single-life elimination mechanics
+- Bomb plant system (7.5s plant time)
+- Bomb defuse system (7.5s defuse time)
+- Attacking and defending team roles
+- Round transitions with team swaps
+- Buy phase UI (simplified for MVP)
+
+**Reference:** MULTIPLAYER_MODES.md - Search & Destroy section
+
+#### Week 61-64: Control Mode & Arctic Base Map
+**Learning Objectives:**
+- Implement Control mode (multi-zone capture)
+- Build Arctic Base map (small, fast-paced)
+- Final polish and playtesting
+
+**Practical Tasks:**
+
+**Control Mode:**
+- Round-based gameplay (best of 5)
+- Capture 2 of 3 zones to win round
+- Zone capture: 8 seconds
+- Attackers vs defenders (roles swap each round)
+- Overtime logic (triggered at 2-2)
+
+**Arctic Base Map:**
+- Greybox and build **ARCTIC BASE** from MAPS.md:
+  - Small size: 90m x 80m
+  - Fast-paced, tight design
+  - Designed for TDM and Hardpoint
+  - Snow/arctic theme with indoor areas
+- Art pass with arctic assets
+- Test with all 5 game modes
+
+**Final Polish:**
+- Playtest all mode/map combinations
+- Fix spawn issues and balance problems
+- Optimize performance (60 FPS target)
+- Polish UI and feedback systems
 
 **Checkpoint:** All 5 game modes and 4 maps playable and balanced!
 
 ---
 
 ## Phase 5: Progression & UI Systems
-**Duration:** Month 12  
+**Duration:** Months 16-17 (2 months - UI iteration takes time)  
 **Goal:** Implement player progression, unlocks, and polished UI
 
-### Month 12: Progression & Polish
+### Month 16: Progression Systems
 
-#### Week 45-46: Player Progression System
+#### Week 65-68: Player Progression System
 **Learning Objectives:**
 - Build XP and leveling system
 - Create unlock progression
@@ -544,7 +592,9 @@ Greybox all 4 MVP maps from MAPS.md:
 
 **Reference:** PROGRESSION.md
 
-#### Week 47-48: UI/UX Design
+### Month 17: UI/UX Polish
+
+#### Week 69-72: UI/UX Design
 **Learning Objectives:**
 - Design main menu and navigation
 - Create loadout customization screen
@@ -568,12 +618,18 @@ Greybox all 4 MVP maps from MAPS.md:
 ---
 
 ## Phase 6: Ranked & Matchmaking
-**Duration:** Month 13  
-**Goal:** Implement competitive ranked mode and matchmaking
+**Duration:** Month 18 (1 month - simplified scope)  
+**Goal:** Implement basic competitive ranked mode and matchmaking
 
-### Month 13: Competitive Systems
+**Scope Adjustment:** For MVP launch, implement simplified ranked system:
+- Basic SR (Skill Rating) system
+- Manual queue (no complex matchmaking algorithms initially)
+- Simple leaderboards
+- Post-launch: Add advanced matchmaking, anti-cheat, etc.
 
-#### Week 49-50: Ranked Mode
+### Month 18: Competitive Systems
+
+#### Week 73-76: Ranked Mode
 **Learning Objectives:**
 - Understand skill rating systems (Elo, TrueSkill)
 - Implement ranked divisions
@@ -594,7 +650,7 @@ Greybox all 4 MVP maps from MAPS.md:
 
 **Reference:** PROGRESSION.md - Ranked section
 
-#### Week 51-52: Matchmaking & Lobbies
+#### Week 77-78: Matchmaking & Lobbies (Simplified)
 **Learning Objectives:**
 - Implement skill-based matchmaking (SBMM)
 - Create lobby system
@@ -620,12 +676,20 @@ Greybox all 4 MVP maps from MAPS.md:
 ---
 
 ## Phase 7: Final Polish & Launch Prep
-**Duration:** Month 14  
-**Goal:** Bug fixing, optimization, and launch preparation
+**Duration:** Months 19-20 (2 months - critical for quality)  
+**Goal:** Bug fixing, optimization, testing, and launch preparation
 
-### Month 14: Launch Ready
+**Why 2 months?** You'll discover issues during this phase that require:
+- Regression testing after networking changes
+- Performance optimization across all maps
+- Balance adjustments from playtesting
+- Critical bug fixes
+- Beta testing feedback integration
+- Launch infrastructure setup
 
-#### Week 53-54: Optimization & Bug Fixing
+### Month 19: Optimization & Testing
+
+#### Week 79-82: Optimization & Bug Fixing
 **Learning Objectives:**
 - Use Unity Profiler for performance analysis
 - Optimize draw calls and batching
@@ -645,7 +709,9 @@ Greybox all 4 MVP maps from MAPS.md:
 - Unity Frame Debugger
 - Network Profiler
 
-#### Week 55-56: Final Testing & Launch
+### Month 20: Final Testing & Launch
+
+#### Week 83-86: Beta Testing & Launch Prep
 **Learning Objectives:**
 - Conduct closed beta testing
 - Gather and incorporate feedback
@@ -679,24 +745,24 @@ Greybox all 4 MVP maps from MAPS.md:
 - Basic AI
 - UI creation
 
-### By End of Phase 3 (Month 8):
+### By End of Phase 3 (Month 10):
 - Networking fundamentals
 - Client-server architecture
 - Multiplayer synchronization
 - Server authority
 - Lag compensation
-- Ability systems
+- Networked ability systems
 
-### By End of Phase 5 (Month 12):
+### By End of Phase 5 (Month 17):
 - Level design
 - Game mode implementation
 - Player progression systems
 - Advanced UI/UX
 - Performance optimization
 
-### By End of Phase 7 (Month 14):
+### By End of Phase 7 (Month 20):
 - Full game development pipeline
-- Matchmaking systems
+- Matchmaking systems (simplified)
 - Anti-cheat basics
 - Playtesting & iteration
 - Launch procedures
@@ -757,12 +823,14 @@ Greybox all 4 MVP maps from MAPS.md:
 - **OBS Studio** - Record progress videos
 
 ### Milestones & Checkpoints
-- **Month 3:** Single-player prototype complete
-- **Month 5:** All operators functional
-- **Month 8:** Multiplayer working with all operators
-- **Month 11:** All game modes and maps complete
-- **Month 12:** Full progression and UI
-- **Month 14:** MVP launch!
+- **Month 3:** Single-player FPS prototype complete
+- **Month 5:** All 5 MVP operators functional (single-player)
+- **Month 10:** Multiplayer working with all operators
+- **Month 12:** Vertical Slice 1 complete (TDM + Urban District)
+- **Month 15:** All game modes and maps complete
+- **Month 17:** Full progression and UI systems
+- **Month 18:** Ranked mode and matchmaking
+- **Month 20:** MVP LAUNCH!
 
 ---
 
